@@ -104,13 +104,15 @@ from its `.cc-play` button:
 **Privacy:** record demo content specifically for the site (Ian narrating; photos
 of toys/objects). Do not publish a real child's voice or identifiable photos.
 
-### 4. The Play Store link
+### 4. The store links
 
-Live since 2026-10-26: `https://play.google.com/store/apps/details?id=com.cheddarcam.android`.
-It lives in two places that must stay in sync: `PLAY_STORE_URL` at the top of
-`js/main.js` (applied to every `[data-play-store]` button on load) and the `href`
-of those same anchors in the HTML (no-JS fallback, crawlers, and the JSON-LD
-`installUrl` in index.html). The iOS App Store badge still shows "Coming soon."
+- App Store (iPhone), live since 2026-12-03: `https://apps.apple.com/us/app/cheddar-creative-kids-camera/id6837011205`
+- Google Play (Android), live since 2026-10-26: `https://play.google.com/store/apps/details?id=com.cheddarcam.android`
+
+Each lives in two places that must stay in sync: `STORE_URLS` at the top of
+`js/main.js` (applied to every `[data-app-store]` / `[data-play-store]` link on
+load) and the `href` of those same anchors in the HTML (no-JS fallback, crawlers,
+and the JSON-LD `installUrl` in index.html).
 
 ## Design system
 

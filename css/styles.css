@@ -338,8 +338,9 @@ section { padding-block: var(--section-gap); }
     0 3px 8px -6px rgba(28, 42, 66, 0.5);
 }
 .toy-btn .btn-emoji { font-size: 1.15em; }
+.toy-btn svg { width: 1.15em; height: 1.15em; flex: none; fill: currentColor; }
 
-/* Secondary / quieter chip (e.g. "iOS coming soon") */
+/* Secondary / quieter chip */
 .chip {
   display: inline-flex;
   align-items: center;
@@ -395,6 +396,8 @@ section { padding-block: var(--section-gap); }
   font-weight: 700;
 }
 .hero .cta-row { justify-content: flex-start; }
+/* Two store buttons, same width, so they line up when they stack on a phone */
+.hero .cta-row .toy-btn { min-width: 190px; }
 /* On the yellow hero, the quiet secondary CTA is an ink outline pill */
 /* Quiet secondary — a plain text link, not a pill */
 .hero .chip.is-ghost {
@@ -726,9 +729,6 @@ section { padding-block: var(--section-gap); }
 .store-badge .sb-text { display: flex; flex-direction: column; text-align: left; }
 .store-badge .sb-top { font-size: 0.75rem; font-weight: 600; opacity: 0.85; letter-spacing: 0.02em; }
 .store-badge .sb-name { font-size: 0.98rem; font-weight: 800; }
-.store-badge.is-soon { position: relative; opacity: 0.9; cursor: default; }
-.store-badge.is-soon:hover { transform: none; }
-.store-badge.is-soon .sb-top { color: var(--yellow); opacity: 1; }
 
 /* ============================================================
    Cheese holes — decorative background for the hero
@@ -940,7 +940,7 @@ section { padding-block: var(--section-gap); }
 .footer-cols {
   display: grid;
   /* Brand column wide enough for a 4-line tagline; link columns never drop under 132px
-     so "Free download" / "App Store (soon)" don't wrap. */
+     so "Free download" / "Google Play" don't wrap. */
   grid-template-columns: minmax(240px, 1.9fr) repeat(3, minmax(132px, 1fr)) minmax(200px, auto);
   gap: clamp(24px, 3.5vw, 44px);
   align-items: start;

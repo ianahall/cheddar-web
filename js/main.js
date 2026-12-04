@@ -97,19 +97,22 @@
   })();
 
   /* --------------------------------------------------------
-     Play Store link — single source of truth. The HTML carries the same
-     URL as a no-JS fallback; change both when the listing moves.
+     Store links — single source of truth. The HTML carries the same
+     URLs as a no-JS fallback; change both when a listing moves.
      -------------------------------------------------------- */
-  var PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.cheddarcam.android"; // live since 2026-10-26
-  if (PLAY_STORE_URL) {
+  var STORE_URLS = {
+    "[data-app-store]": "https://apps.apple.com/us/app/cheddar-creative-kids-camera/id6837011205", // live since 2026-12-03
+    "[data-play-store]": "https://play.google.com/store/apps/details?id=com.cheddarcam.android" // live since 2026-10-26
+  };
+  Object.keys(STORE_URLS).forEach(function (selector) {
     Array.prototype.forEach.call(
-      document.querySelectorAll("[data-play-store]"),
+      document.querySelectorAll(selector),
       function (a) {
-        a.setAttribute("href", PLAY_STORE_URL);
+        a.setAttribute("href", STORE_URLS[selector]);
         a.setAttribute("rel", "noopener");
       }
     );
-  }
+  });
 
   /* --------------------------------------------------------
      Mobile nav: hamburger toggles the nav pill into a dropdown.
