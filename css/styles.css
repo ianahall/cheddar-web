@@ -981,7 +981,6 @@ section { padding-block: var(--section-gap); }
 /* ============================================================
    Bigger, more confident hero typography + world
    ============================================================ */
-.hero h1 .ln { display: block; }
 
 .band > .container { position: relative; z-index: 1; }
 
@@ -1059,6 +1058,14 @@ section { padding-block: var(--section-gap); }
 .fpanel-media .phone { width: clamp(200px, 30vw, 262px); }
 .fpanel.reverse .fpanel-media { order: 2; }
 .fpanel-copy { max-width: 480px; }
+/* Side by side, the phone column is only as wide as the phone, so the words
+   get the rest and the headings stay on two lines. */
+@media (min-width: 821px) {
+  .fpanel { max-width: none; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); }
+  .fpanel.reverse { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); }
+  .fpanel-copy { max-width: 640px; }
+  .fpanel-copy .fp-desc { max-width: 46ch; }
+}
 .fpanel-copy h2 { margin-bottom: 0.28em; }
 .fp-desc {
   color: var(--ink-soft); font-weight: 600;
@@ -1079,8 +1086,10 @@ section { padding-block: var(--section-gap); }
 .band--yellow .fp-desc { color: var(--ink-on-yellow); }
 .band--blue .fp-privacy { --btn-face: #fff; --btn-edge: rgba(0, 0, 0, 0.22); --btn-text: var(--ink); }
 /* Cheddar Says voice picker, folded into its panel */
-/* The two sections built around something to play carry a larger heading. */
-.talk-head h2, .stories-head h2 { font-size: clamp(2.3rem, 5.2vw, 3.8rem); margin: 0; }
+/* One heading size for every section of the home page. */
+.fpanel-copy h2, .shelf-head h2, .download-copy h2, .photo-band h2,
+.talk-head h2, .stories-head h2 { font-size: clamp(2.3rem, 5.2vw, 3.8rem); }
+.talk-head h2, .stories-head h2 { margin: 0; }
 .talk-head .fp-desc, .stories-head .fp-desc { font-size: clamp(1.06rem, 1.4vw, 1.25rem); }
 
 /* Tell Me: the ten characters are the section */
