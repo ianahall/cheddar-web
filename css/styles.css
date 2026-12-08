@@ -483,20 +483,14 @@ section { padding-block: var(--section-gap); }
   width: var(--mv-width);
   max-width: none;
 }
-/* In the footer he stands at the bottom right, beside the words. His picture reaches
-   past its box (the camera 30% to the left, the peace sign 25% to the right), so the box
-   sits a quarter of its width in from the edge and the words keep 1.55 widths clear. */
-.foot { --mascot-w: clamp(112px, 21vw, 268px); }
-.foot .foot-mascot { top: auto; bottom: 0; right: calc(var(--mascot-w) * 0.25); transform: none; width: var(--mascot-w); }
-.foot:has(.foot-mascot) { padding-right: calc(var(--mascot-w) * 1.55 + 16px); }
-/* Phones: no room beside the words, so he stands above "Say cheese!", saying it. */
-@media (max-width: 600px) {
-  .foot:has(.foot-mascot) { padding-right: 0; }
-  .foot .foot-mascot {
-    position: relative; bottom: auto; right: auto;
-    grid-row: 1; justify-self: end;
-    width: 120px; margin-right: 30px; margin-bottom: -14px;
-  }
+/* In the footer the words run the full width, so he stands on top of them at the right,
+   saying them. His picture reaches past its box (the peace sign 25% to the right), so the
+   box sits a quarter of its width in from the edge. */
+.foot .foot-mascot {
+  position: relative; top: auto; right: auto; transform: none;
+  grid-row: 1; justify-self: end;
+  width: clamp(120px, 16vw, 220px);
+  margin-right: clamp(30px, 4vw, 55px); margin-bottom: -14px;
 }
 
 .hcam-frame {
@@ -1425,10 +1419,12 @@ section { padding-block: var(--section-gap); }
 .site-footer--dark { background: var(--ink); color: rgba(255, 255, 255, 0.62); }  /* deep ink — grounds below the indigo bands */
 
 /* The footer is the page's sign-off: Cheddar's line at full size, then one row of links. */
-.foot { position: relative; display: grid; gap: clamp(22px, 3vw, 36px); }
+/* The sign fills the footer's width exactly: "Say cheeeeese!" is 6.56 times its font size
+   wide, so its size is the footer's width over 6.56 (15.2cqi), on one line. */
+.foot { position: relative; display: grid; gap: clamp(22px, 3vw, 36px); container-type: inline-size; }
 .foot-sign {
-  margin: 0; color: var(--yellow);
-  font-weight: 800; font-size: clamp(3.4rem, 10vw, 9rem); line-height: 0.92; letter-spacing: -0.04em;
+  margin: 0; color: var(--yellow); white-space: nowrap;
+  font-weight: 800; font-size: 15.2cqi; line-height: 0.92; letter-spacing: -0.04em;
 }
 .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 40px; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 4px 30px; }
@@ -1436,7 +1432,6 @@ section { padding-block: var(--section-gap); }
 .foot-links a { display: inline-block; padding: 10px 0; color: #fff; font-weight: 800; font-size: 1.1rem; text-decoration: none; }
 .foot-links a:hover { color: var(--yellow); text-decoration: underline; }
 .foot-legal { margin: 0; font-size: 0.95rem; }
-.foot:has(.foot-mascot) .foot-sign { font-size: clamp(3rem, 7.5vw, 7rem); }
 
 @media (max-width: 480px) {
   .store-badge { padding: 7px 12px; }
