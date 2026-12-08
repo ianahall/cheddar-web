@@ -30,7 +30,7 @@
   <meta name="twitter:image" content="https://cheddar.cam/assets/img/og-image.png?v=202609121222" />
 
   <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/styles.css?v=202612031000" />
+  <link rel="stylesheet" href="css/styles.css?v=202612072300" />
 
   <script type="application/ld+json">
   {
@@ -179,62 +179,47 @@
       </div>
     </section>
 
-    <!-- 2. Tell Me (with the voice picker folded in) -->
-    <section class="fp-section band band--purple reveal">
+    <!-- 2. Tell Me: the ten characters are the section. Their names, faces and lines are the app's own
+         (Personas.kt and PERSONA_PREVIEW_LINES in the Android repo); each button plays that character's
+         recorded introduction from the app's clip library, and the line above lights up word by word. -->
+    <section class="talk band band--purple reveal" aria-labelledby="talk-title">
       <div class="container">
-        <div class="fpanel reverse">
-          <div class="fpanel-media">
-            <div class="phone"><div class="phone-screen"><img src="assets/screenshots/tell-me-night.webp?v=202611201500" width="280" height="623" alt="A photo of a tree in autumn, with Cheddar's Tell Me card saying “A plant! Ooh. Take a big breath. Outside air is the good kind.” and the character voices beneath it" loading="lazy" /></div></div>
-          </div>
-          <div class="fpanel-copy">
-            <span class="eyebrow">Tell Me</span>
-            <h2>Photos that talk back in silly voices</h2>
-            <p class="fp-desc">Tap a photo and Cheddar says what he sees, as a Robot, Pirate, Wizard or seven others. The words appear as he speaks, so early readers can follow along.</p>
-          </div>
+        <div class="talk-head">
+          <h2 id="talk-title">Photos that talk back</h2>
+          <p class="fp-desc">Tap a photo and Cheddar says what he sees, in any of ten voices. The words appear as he speaks, so early readers can follow along.</p>
         </div>
-        <div class="cs-voices">
-          <p class="cs-voices-label">Real voices from the app. Tap one to hear it:</p>
-          <div class="voice-strip" role="group" aria-label="Character voice samples">
-            <button class="voice-chip accent-yellow" type="button" data-audio="assets/voices/voice_preview_kore.m4a"><span class="vc-emoji" aria-hidden="true">🧀</span> Cheddar</button>
-            <button class="voice-chip accent-coral" type="button" data-audio="assets/voices/voice_preview_sulafat.m4a"><span class="vc-emoji" aria-hidden="true">🎅</span> Santa</button>
-            <button class="voice-chip accent-sky" type="button" data-audio="assets/voices/voice_preview_schedar.m4a"><span class="vc-emoji" aria-hidden="true">🤖</span> Robot</button>
-            <button class="voice-chip accent-purple" type="button" data-audio="assets/voices/voice_preview_charon.m4a"><span class="vc-emoji" aria-hidden="true">🧙</span> Wizard</button>
-            <button class="voice-chip accent-ink" type="button" data-audio="assets/voices/voice_preview_algenib.m4a"><span class="vc-emoji" aria-hidden="true">🧛</span> Vampire</button>
-            <button class="voice-chip accent-orange" type="button" data-audio="assets/voices/voice_preview_orus.m4a"><span class="vc-emoji" aria-hidden="true">🏴‍☠️</span> Pirate</button>
-            <button class="voice-chip accent-pink" type="button" data-audio="assets/voices/voice_preview_fenrir.m4a"><span class="vc-emoji" aria-hidden="true">🦸</span> Superhero</button>
-            <button class="voice-chip accent-splash" type="button" data-audio="assets/voices/voice_preview_achernar.m4a"><span class="vc-emoji" aria-hidden="true">👑</span> Royal</button>
-            <button class="voice-chip accent-mint" type="button" data-audio="assets/voices/voice_preview_zephyr.m4a"><span class="vc-emoji" aria-hidden="true">👽</span> Alien</button>
-            <button class="voice-chip accent-purple" type="button" data-audio="assets/voices/voice_preview_puck.m4a"><span class="vc-emoji" aria-hidden="true">🎭</span> Poet</button>
-          </div>
+        <p class="talk-says" data-talk-says>Hey, I’m Cheddar! Take a picture and I’ll tell you what I see.</p>
+        <div class="cast" role="group" aria-label="Character voices">
+          <button class="cast-voice" type="button" data-audio="assets/voices/intro-cheddar.m4a" data-says="Hey, I’m Cheddar! Take a picture and I’ll tell you what I see."><span class="cast-face" aria-hidden="true"><span class="cast-emoji">🧀</span></span><span class="cast-name">Cheddar</span></button>
+          <button class="cast-voice" type="button" data-audio="assets/voices/intro-santa.m4a" data-says="Ho ho! Santa here. Snap a picture and the reindeer and I will have a look!"><span class="cast-face" aria-hidden="true"><span class="cast-emoji">🎅</span></span><span class="cast-name">Santa</span></button>
+          <button class="cast-voice" type="button" data-audio="assets/voices/intro-robot.m4a" data-says="BEEP! I am Robot. Take a picture. I will scan it with my happiest scanner."><span class="cast-face" aria-hidden="true"><span class="cast-emoji">🤖</span></span><span class="cast-name">Robot</span></button>
+          <button class="cast-voice" type="button" data-audio="assets/voices/intro-wizard.m4a" data-says="Abraca-ZAP! I’m Wizard. Snap a picture and we’ll see what the magic finds."><span class="cast-face" aria-hidden="true"><span class="cast-emoji">🧙</span></span><span class="cast-name">Wizard</span></button>
+          <button class="cast-voice" type="button" data-audio="assets/voices/intro-vampire.m4a" data-says="Blah! I am Vampire. Take a picture — the bats and I will peek at it."><span class="cast-face" aria-hidden="true"><span class="cast-emoji">🧛</span></span><span class="cast-name">Vampire</span></button>
+          <button class="cast-voice" type="button" data-audio="assets/voices/intro-pirate.m4a" data-says="Arrr! Pirate here. Snap a picture and I’ll spy what treasure be in it!"><span class="cast-face" aria-hidden="true"><span class="cast-emoji">🏴‍☠️</span></span><span class="cast-name">Pirate</span></button>
+          <button class="cast-voice" type="button" data-audio="assets/voices/intro-superhero.m4a" data-says="KAPOW! I’m Superhero. Take a picture — your photos have real power!"><span class="cast-face" aria-hidden="true"><span class="cast-emoji">🦸</span></span><span class="cast-name">Superhero</span></button>
+          <button class="cast-voice" type="button" data-audio="assets/voices/intro-royal.m4a" data-says="Royal here. Take a picture and I shall make a very grand announcement."><span class="cast-face" aria-hidden="true"><span class="cast-emoji">🤴</span></span><span class="cast-name">Royal</span></button>
+          <button class="cast-voice" type="button" data-audio="assets/voices/intro-alien.m4a" data-says="Hello! I’m Alien. Take a picture — Earth pictures are my favorite pictures!"><span class="cast-face" aria-hidden="true"><span class="cast-emoji">👽</span></span><span class="cast-name">Alien</span></button>
+          <button class="cast-voice" type="button" data-audio="assets/voices/intro-poet.m4a" data-says="I’m Poet! Snap a snap and quick as that, I’ll rhyme you this and rhyme you that!"><span class="cast-face" aria-hidden="true"><span class="cast-emoji">🧑‍🎤</span></span><span class="cast-name">Poet</span></button>
         </div>
       </div>
     </section>
 
-    <!-- 3. Stories (sharing folded in) -->
-    <section class="fp-section band band--yellow reveal">
+    <!-- 3. Stories: two real stories, each a photo that plays -->
+    <section class="stories band band--yellow reveal" aria-labelledby="stories-title">
       <div class="container">
-        <div class="fpanel">
-          <div class="fpanel-media">
-            <div class="phone phone--ios"><div class="phone-screen"><img src="assets/screenshots/gallery-ios.webp?v=202611201100" width="280" height="607" alt="Cheddar's gallery on an iPhone: filter pills for Faves, Stories and Settings, photo groups and today's photos" loading="lazy" /></div></div>
-          </div>
-          <div class="fpanel-copy">
-            <span class="eyebrow">Stories</span>
-            <h2>Kids record their own storybook</h2>
-            <p class="fp-desc">Tap record and they narrate a photo in their own voice, up to 20 seconds. It replays with a slow zoom, like a tiny movie a grown-up can send to Grandma.</p>
-          </div>
+        <div class="stories-head">
+          <h2 id="stories-title">Kids record their own storybook</h2>
+          <p class="fp-desc">Tap record and they narrate a photo in their own voice, up to 20 seconds. It replays with a slow zoom, like a tiny movie a grown-up can send to Grandma.</p>
         </div>
-        <div class="story-strip">
-          <p class="story-label">Hear a kid's story. Tap to play:</p>
-          <div class="story-cards">
-            <button class="story-card" type="button" data-audio="assets/stories/story-1.m4a" data-kb="13" aria-label="Play story: Tater at Broken Spoke Farm">
-              <span class="story-photo sp-1"><img src="assets/stories/story-1.jpg?v=202610151513" alt="" loading="lazy" decoding="async" /><span class="story-play" aria-hidden="true"></span></span>
-              <span class="story-cap"><b>“Tater at Broken Spoke Farm”</b><span>a dog story, told by his biggest fan</span></span>
-            </button>
-            <button class="story-card" type="button" data-audio="assets/stories/story-2.m4a" data-kb="21" aria-label="Play story: Tater and Kellyn">
-              <span class="story-photo sp-2"><img src="assets/stories/story-2.jpg?v=202610151513" alt="" loading="lazy" decoding="async" /><span class="story-play" aria-hidden="true"></span></span>
-              <span class="story-cap"><b>“Tater &amp; Kellyn”</b><span>recorded in one take · no notes</span></span>
-            </button>
-          </div>
+        <div class="reels">
+          <button class="story-card" type="button" data-audio="assets/stories/story-1.m4a" data-kb="13" aria-label="Play story: Tater at Broken Spoke Farm">
+            <span class="story-photo"><img src="assets/stories/story-1.jpg?v=202610151513" width="1100" height="825" alt="" loading="lazy" decoding="async" /><span class="story-play" aria-hidden="true"></span></span>
+            <span class="story-cap"><b>“Tater at Broken Spoke Farm”</b><span>a dog story, told by his biggest fan</span></span>
+          </button>
+          <button class="story-card" type="button" data-audio="assets/stories/story-2.m4a" data-kb="21" aria-label="Play story: Tater and Kellyn">
+            <span class="story-photo"><img src="assets/stories/story-2.jpg?v=202610151513" width="1100" height="825" alt="" loading="lazy" decoding="async" /><span class="story-play" aria-hidden="true"></span></span>
+            <span class="story-cap"><b>“Tater &amp; Kellyn”</b><span>recorded in one take · no notes</span></span>
+          </button>
         </div>
       </div>
     </section>
@@ -430,6 +415,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=202612031000" defer></script>
+  <script src="js/main.js?v=202612072300" defer></script>
 </body>
 </html>

@@ -173,6 +173,7 @@
     var audio = new Audio();
     audio.preload = "none";
     audio.src = src;
+    el._audio = audio;            // the Tell Me line reads this clip's clock
 
     el.setAttribute("aria-pressed", "false");
 
@@ -214,6 +215,68 @@
     document.querySelectorAll("[data-audio]"),
     wireAudio
   );
+
+  /* --------------------------------------------------------
+     Tell Me: the chosen character's line lights up word by
+     word while his clip plays, paced by the clip's own clock.
+     The cast buttons are ordinary [data-audio] triggers, so
+     the shared player above does the playing; this listener
+     is added after it and so runs once it has started or
+     stopped the clip.
+     -------------------------------------------------------- */
+  (function () {
+    var says = document.querySelector("[data-talk-says]");
+    var voices = document.querySelectorAll(".cast-voice[data-says]");
+    if (!says || !voices.length) return;
+
+    var active = null;   // the button whose clip is playing
+    var spans = [];
+    var frame = 0;
+
+    // Put the line on the page one word per span, so each can light in turn.
+    function setLine(text) {
+      while (says.firstChild) says.removeChild(says.firstChild);
+      var words = text.split(" ");
+      spans = words.map(function (word, i) {
+        var span = document.createElement("span");
+        span.className = "w";
+        span.textContent = word;
+        says.appendChild(span);
+        if (i < words.length - 1) says.appendChild(document.createTextNode(" "));
+        return span;
+      });
+    }
+
+    function rest() {
+      cancelAnimationFrame(frame);
+      active = null;
+      says.classList.remove("is-speaking");
+    }
+
+    function tick() {
+      if (!active || !active.classList.contains("is-playing")) { rest(); return; }
+      var audio = active._audio;
+      var length = audio && audio.duration;
+      if (length && isFinite(length)) {
+        // The clips end on a short tail of quiet, so the words finish a little before the clip.
+        var said = Math.ceil((audio.currentTime / (length * 0.86)) * spans.length);
+        for (var i = 0; i < spans.length && i < said; i++) spans[i].classList.add("is-said");
+      }
+      frame = requestAnimationFrame(tick);
+    }
+
+    Array.prototype.forEach.call(voices, function (button) {
+      button.addEventListener("click", function () {
+        cancelAnimationFrame(frame);
+        if (!button.classList.contains("is-playing")) { rest(); return; }   // second tap: stopped
+        active = button;
+        setLine(button.getAttribute("data-says"));
+        says.classList.add("is-speaking");
+        frame = requestAnimationFrame(tick);
+      });
+    });
+  })();
+
 
   // Stop audio when the tab is hidden (kids wander off).
   document.addEventListener("visibilitychange", function () {
