@@ -22,7 +22,7 @@ Use a server rather than opening the files from disk: the fonts and audio need H
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The home page: a working camera demo, the talking photos, storybooks, the nine games, the parent settings and the download section. |
+| `index.html` | The home page: a working camera demo, the talking photos, storybooks, the ten games, the parent settings and the download section. |
 | `faq.html` | Questions from parents, as native `<details>` that work without JavaScript. |
 | `privacy.html` | The privacy policy, in plain language. |
 | `contact.html`, `404.html` | Contact and not-found pages. |

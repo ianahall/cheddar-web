@@ -61,7 +61,7 @@
         ],
         "applicationCategory": "PhotographyApplication",
         "url": "https://cheddar.cam/",
-        "description": "Cheddar is a safe, playful first camera app for kids ages 3 and up. Kids take photos by saying “cheese,” hear them described in silly character voices, record their own stories, and play nine games, from scavenger hunts to puzzles made from their own pictures. No ads, no accounts, no tracking — photos stay on the device and parents set the limits.",
+        "description": "Cheddar is a safe, playful first camera app for kids ages 3 and up. Kids take photos by saying “cheese,” hear them described in silly character voices, record their own stories, and play ten games, from scavenger hunts to puzzles made from their own pictures. No ads, no accounts, no tracking — photos stay on the device and parents set the limits.",
         "image": "https://cheddar.cam/assets/img/icon-512.png?v=202609121222",
         "screenshot": "https://cheddar.cam/assets/img/og-image.png?v=202609121222",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -106,7 +106,7 @@
           <h1 id="hero-title">A cool camera for your creative kid.</h1>
           <p class="subline">
             Kids take photos, hear them described in silly voices, record
-            stories and play nine games. Free, and never online.
+            stories and play ten games. Free, and never online.
           </p>
           <div class="cta-row">
             <a class="toy-btn" href="https://apps.apple.com/us/app/cheddar-creative-kids-camera/id6837011205" data-app-store rel="noopener" aria-label="Download Cheddar on the App Store">
@@ -219,14 +219,14 @@
       </div>
     </section>
 
-    <!-- 4. The games shelf: Explorer featured with a working demo, then the other eight games.
-         Tile titles, subtitles, marks and colours mirror ActivitiesScreen.kt in the Android repo;
-         the demo mirrors SafariScreen.kt, and its missions and lines come from SafariTemplates.kt.
+    <!-- 4. The games shelf: Explorer featured with a working demo, then the other nine. Each tile's name, line, mark and colour
+         mirror the app's shelf (shortName, subtitle, emoji and accent in ActivitiesScreen.kt).
+         The demo mirrors SafariScreen.kt, and its missions and lines come from SafariTemplates.kt.
          Each mission plays Cheddar's own recorded intro, copied from the app's clip library. -->
     <section id="activities" class="shelf-section band band--white reveal">
       <div class="container">
         <div class="section-head shelf-head">
-          <h2>Nine games to play with their photos</h2>
+          <h2>Ten games to play with their photos</h2>
         </div>
 
         <div class="shelf-feature">
@@ -266,16 +266,17 @@
           </div>
         </div>
 
-        <h3 class="shelf-more">Eight more on the shelf</h3>
+        <h3 class="shelf-more">Nine more on the shelf</h3>
         <ul class="shelf-tiles" data-ui>
-          <li class="shelf-tile is-yellow"><span class="shelf-mark" aria-hidden="true">🤪</span><b>Make a funny face</b><span class="shelf-sub">Three faces, then a little movie of them</span></li>
-          <li class="shelf-tile is-navy"><span class="shelf-mark" aria-hidden="true">🌈</span><b>Make a rainbow</b><span class="shelf-sub">Find something of every color</span></li>
-          <li class="shelf-tile is-teal-deep"><span class="shelf-mark shelf-mark--pair" aria-hidden="true"><span>🃏</span><span>🃏</span></span><b>Find the matches</b><span class="shelf-sub">Turn the cards and find the twins</span></li>
-          <li class="shelf-tile is-yellow"><span class="shelf-mark" aria-hidden="true">🧩</span><b>Put it back together</b><span class="shelf-sub">Drag the pieces of your photo back together</span></li>
-          <li class="shelf-tile is-navy"><span class="shelf-mark" aria-hidden="true">❓</span><b>Which one disappeared?</b><span class="shelf-sub">Look hard before one of your photos vanishes</span></li>
-          <li class="shelf-tile is-coral"><span class="shelf-mark" aria-hidden="true">🔎</span><b>Find the sneaky change</b><span class="shelf-sub">Spot what changed between two copies</span></li>
-          <li class="shelf-tile is-teal"><span class="shelf-mark" aria-hidden="true">🙈</span><b>Guess the picture</b><span class="shelf-sub">Peek at a photo and guess what it is</span></li>
-          <li class="shelf-tile is-navy"><span class="shelf-mark" aria-hidden="true">🧀</span><b>Find the hiding cheese</b><span class="shelf-sub">He's hiding in one of your photos</span></li>
+          <li class="shelf-tile is-yellow"><span class="shelf-mark" aria-hidden="true">🤪</span><b>Funny faces</b><span class="shelf-sub">Three faces, then a little movie of them</span></li>
+          <li class="shelf-tile is-navy"><span class="shelf-mark" aria-hidden="true">🌈</span><b>Rainbow</b><span class="shelf-sub">Find something of every color</span></li>
+          <li class="shelf-tile is-coral"><span class="shelf-mark" aria-hidden="true">🎬</span><b>Flipbook</b><span class="shelf-sub">Take pictures of a toy and watch it move</span></li>
+          <li class="shelf-tile is-teal-deep"><span class="shelf-mark" aria-hidden="true">🃏</span><b>Matches</b><span class="shelf-sub">Turn the cards and find the twins</span></li>
+          <li class="shelf-tile is-yellow"><span class="shelf-mark" aria-hidden="true">🧩</span><b>Jigsaw</b><span class="shelf-sub">Drag the pieces of your photo back together</span></li>
+          <li class="shelf-tile is-navy"><span class="shelf-mark" aria-hidden="true">❓</span><b>What’s gone?</b><span class="shelf-sub">Look hard before one of your photos vanishes</span></li>
+          <li class="shelf-tile is-coral"><span class="shelf-mark" aria-hidden="true">🔎</span><b>Spot the change</b><span class="shelf-sub">Spot what changed between two copies</span></li>
+          <li class="shelf-tile is-teal"><span class="shelf-mark" aria-hidden="true">🙈</span><b>Peekaboo</b><span class="shelf-sub">Peek at a photo and guess what it is</span></li>
+          <li class="shelf-tile is-navy"><span class="shelf-mark" aria-hidden="true">🧀</span><b>Where’s Cheddar?</b><span class="shelf-sub">He’s hiding in one of your photos</span></li>
         </ul>
       </div>
     </section>
@@ -371,40 +372,17 @@
   </main>
 
   <footer class="site-footer site-footer--dark">
-    <div class="container">
-      <div class="footer-cols">
-        <div class="footer-brand-col">
-          <a class="foot-brand" href="/">
-            <img src="assets/img/logo-badge.webp?v=202609111746" width="46" height="46" alt="" />
-            Cheddar
-          </a>
-          <p class="foot-tag">A simple camera built for your creative kid.</p>
-        </div>
-        <div class="footer-col">
-          <p class="footer-heading">Free download</p>
-          <ul>
-            <li><a href="https://apps.apple.com/us/app/cheddar-creative-kids-camera/id6837011205" data-app-store rel="noopener">App Store</a></li>
-            <li><a href="https://play.google.com/store/apps/details?id=com.cheddarcam.android" data-play-store rel="noopener">Google Play</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <p class="footer-heading">About</p>
-          <ul>
-            <li><a href="/#features">Features</a></li>
-            <li><a href="/faq">FAQ</a></li>
-            <li><a href="/contact">Contact</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <p class="footer-heading">Legal</p>
-          <ul>
-            <li><a href="/privacy">Privacy</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 Tay Boy Interactive LLC. All rights reserved.</span>
-        <span class="made">Say cheeeeese! 🧀</span>
+    <div class="container foot">
+      <p class="foot-sign">Say cheese!</p>
+      <div class="foot-row">
+        <nav class="foot-links" aria-label="Footer">
+          <a href="https://apps.apple.com/us/app/cheddar-creative-kids-camera/id6837011205" data-app-store rel="noopener">App Store</a>
+          <a href="https://play.google.com/store/apps/details?id=com.cheddarcam.android" data-play-store rel="noopener">Google Play</a>
+          <a href="/faq">FAQ</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/contact">Contact</a>
+        </nav>
+        <p class="foot-legal">© 2026 Tay Boy Interactive LLC</p>
       </div>
     </div>
   </footer>
