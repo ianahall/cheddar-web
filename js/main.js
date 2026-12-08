@@ -355,6 +355,47 @@
     if (frames.length < 2 || !shutter) return;
     var idx = 0;
 
+    var view = cam.querySelector(".appcam-view");
+
+    // The disc shows the photo just taken and pops, as the newest photo does in the app.
+    function land(taken) {
+      thumbs.forEach(function (t, i) { t.classList.toggle("is-current", i === taken); });
+      if (roll) {
+        roll.classList.remove("is-catch");
+        void roll.offsetWidth; // restart the catch pop
+        roll.classList.add("is-catch");
+      }
+    }
+
+    // The photo just taken shrinks out of the viewfinder and drops into the gallery
+    // disc, then the disc takes it. Positions come from offsets (both share .appcam as
+    // their offsetParent), so the phone's hover tilt doesn't throw them off.
+    function fly(taken) {
+      var match = frames[taken].className.match(/\bhf-\d+\b/);
+      if (prefersReduced || !view || !roll || !match || typeof view.animate !== "function") { land(taken); return; }
+      var w = view.offsetWidth, h = view.offsetHeight, g = roll.offsetWidth;
+      var dx = (roll.offsetLeft + g / 2) - (view.offsetLeft + w / 2);
+      var dy = (roll.offsetTop + roll.offsetHeight / 2) - (view.offsetTop + h / 2);
+      var crop = Math.max(0, (h - w) / 2);
+      var radius = window.getComputedStyle(view).borderTopLeftRadius;
+      var ghost = document.createElement("div");
+      ghost.className = "appcam-fly " + match[0];
+      ghost.setAttribute("aria-hidden", "true");
+      ghost.style.left = view.offsetLeft + "px";
+      ghost.style.top = view.offsetTop + "px";
+      ghost.style.width = w + "px";
+      ghost.style.height = h + "px";
+      cam.appendChild(ghost);
+      var anim = ghost.animate([
+        { transform: "translate(0px, 0px) scale(1)", clipPath: "inset(0px 0px round " + radius + ")" },
+        { transform: "translate(" + dx + "px, " + dy + "px) scale(" + (g / w) + ")", clipPath: "inset(" + crop + "px 0px round " + (w / 2) + "px)" }
+      ], { duration: 480, easing: "cubic-bezier(0.77, 0, 0.175, 1)", fill: "forwards" });
+      anim.onfinish = function () {
+        land(taken);
+        if (ghost.parentNode) ghost.parentNode.removeChild(ghost);
+      };
+    }
+
     shutter.addEventListener("click", function () {
       if (flash) {
         flash.classList.remove("is-flash");
@@ -367,12 +408,7 @@
         idx = (idx + 1) % frames.length;
         frames[taken].classList.remove("is-current");
         frames[idx].classList.add("is-current");
-        thumbs.forEach(function (t, i) { t.classList.toggle("is-current", i === taken); });
-        if (roll) {
-          roll.classList.remove("is-catch");
-          void roll.offsetWidth; // restart the catch pop
-          roll.classList.add("is-catch");
-        }
+        fly(taken);
       }, prefersReduced ? 0 : 120);
     });
 
@@ -478,12 +514,24 @@
     var index = 3;
     if (!track || !cards.length) return;
 
+    // Every line he can say sits, hidden, in the same grid cell as the
+    // visible one, so the box is always as tall as the longest line and
+    // the arrows below it stay put while the missions change.
+    if (says) {
+      Array.prototype.forEach.call(cards, function (card) {
+        var ghost = document.createElement("q");
+        ghost.className = "shelf-says-ghost";
+        ghost.setAttribute("aria-hidden", "true");
+        ghost.textContent = card.getAttribute("data-says");
+        says.parentNode.appendChild(ghost);
+      });
+    }
+
     var swapTimer = null;
     // The old line fades out, the words change, the new line fades in.
     function say(text) {
       if (!says || says.textContent === text) return;
       window.clearTimeout(swapTimer);
-      if (prefersReduced) { says.textContent = text; return; }
       says.classList.add("is-swapping");
       swapTimer = window.setTimeout(function () {
         says.textContent = text;
@@ -516,21 +564,65 @@
     bind("[data-explorer-next]", function () { speak(index + 1); });
     bind("[data-explorer-start]", function () { speak(index); });
 
-    var startX = null;
-    view.addEventListener("pointerdown", function (e) { startX = e.clientX; });
-    view.addEventListener("pointerup", function (e) {
-      if (startX === null) return;
-      var moved = e.clientX - startX;
-      startX = null;
-      if (Math.abs(moved) > 30) speak(index + (moved < 0 ? 1 : -1));
+    // Swipe: the track follows the finger, then settles on the nearest card.
+    // A fling (over 0.11px per ms) or a drag past 60px moves one card.
+    var CARD = 186, FLING = 0.11, DISTANCE = 60;
+    var drag = null;
+    var justDragged = false;
+    function endDrag() {
+      track.classList.remove("is-dragging");
+      track.style.setProperty("--drag", "0px");
+    }
+    view.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      drag = { startX: e.clientX, x: e.clientX, t: e.timeStamp, prevX: e.clientX, prevT: e.timeStamp, moved: false, id: e.pointerId };
     });
-    view.addEventListener("pointercancel", function () { startX = null; });
+    view.addEventListener("pointermove", function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.startX;
+      if (!drag.moved) {
+        if (Math.abs(dx) < 6) return;
+        drag.moved = true;
+        // Capture can throw if the pointer already ended; the drag works without it.
+        try { if (view.setPointerCapture) view.setPointerCapture(e.pointerId); } catch (err) {}
+        track.classList.add("is-dragging");
+      }
+      var far = Math.abs(dx) - CARD;
+      var offset = far > 0 ? (dx > 0 ? 1 : -1) * (CARD + far * 0.25) : dx;
+      track.style.setProperty("--drag", offset + "px");
+      drag.prevX = drag.x; drag.prevT = drag.t;
+      drag.x = e.clientX; drag.t = e.timeStamp;
+    });
+    view.addEventListener("pointerup", function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var d = drag;
+      drag = null;
+      if (!d.moved) return;
+      endDrag();
+      justDragged = true;
+      window.setTimeout(function () { justDragged = false; }, 0);
+      var dx = e.clientX - d.startX;
+      var v = (e.clientX - d.prevX) / Math.max(1, e.timeStamp - d.prevT);
+      var fling = Math.abs(v) > FLING;
+      if (fling || Math.abs(dx) > DISTANCE) speak(index + ((fling ? v : dx) < 0 ? 1 : -1));
+    });
+    view.addEventListener("pointercancel", function () {
+      if (drag && drag.moved) endDrag();
+      drag = null;
+    });
+    // A drag must not also count as a tap on the card under the finger.
+    view.addEventListener("click", function (e) {
+      if (!justDragged) return;
+      e.stopPropagation();
+      e.preventDefault();
+      justDragged = false;
+    }, true);
   })();
 
   /* --------------------------------------------------------
      Scroll-in reveal (skipped entirely under reduced motion).
      -------------------------------------------------------- */
-  var reveals = document.querySelectorAll(".reveal");
+  var reveals = document.querySelectorAll(".reveal, [data-reveal]");
   if (prefersReduced || !("IntersectionObserver" in window)) {
     Array.prototype.forEach.call(reveals, function (el) {
       el.classList.add("is-in");

@@ -92,6 +92,7 @@
   --ease-toy: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 120ms;
+  --dur-press: 140ms;   /* every button press: the face sinking and springing back */
   --dur-base: 240ms;
   --dur-slow: 600ms;
 }
@@ -313,11 +314,14 @@ section { padding-block: var(--section-gap); }
   box-shadow:
     0 4px 0 0 var(--btn-edge),
     0 7px 16px -9px rgba(28, 42, 66, 0.5);
-  transition: transform 0.11s var(--ease-toy),
-              box-shadow 0.11s var(--ease-toy);
+  transition: transform var(--dur-press) var(--ease-toy),
+              box-shadow var(--dur-press) var(--ease-toy);
   will-change: transform;
 }
-.toy-btn:hover { transform: translateY(-1px); }
+/* Hover lifts are for mice and trackpads only: a phone keeps :hover after a tap, which would leave the button floating. */
+@media (hover: hover) and (pointer: fine) {
+  .toy-btn:hover { transform: translateY(-1px); }
+}
 /* Press sinks the face the full edge so the button goes flush. */
 .toy-btn:active {
   transform: translateY(4px);
@@ -627,10 +631,13 @@ section { padding-block: var(--section-gap); }
   text-decoration: none;
   line-height: 1.1;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  transition: transform 0.14s var(--ease-toy), box-shadow 0.14s var(--ease-toy);
+  transition: transform var(--dur-press) var(--ease-toy), box-shadow var(--dur-press) var(--ease-toy);
   box-shadow: var(--shadow-soft);
 }
-.store-badge:hover { transform: translateY(-2px); }
+@media (hover: hover) and (pointer: fine) {
+  .store-badge:hover { transform: translateY(-2px); }
+}
+.store-badge:active { transform: scale(0.97); }
 .store-badge svg { width: 22px; height: 22px; flex: none; fill: #fff; }
 .store-badge .sb-text { display: flex; flex-direction: column; text-align: left; }
 .store-badge .sb-top { font-size: 0.75rem; font-weight: 600; opacity: 0.85; letter-spacing: 0.02em; }
@@ -804,6 +811,9 @@ section { padding-block: var(--section-gap); }
 .appcam-thumb.is-current { opacity: 1; visibility: visible; }
 .appcam-gallery.is-catch { animation: cam-catch 420ms var(--ease-toy); }
 @keyframes cam-catch { 0% { transform: scale(1); } 35% { transform: scale(1.16); } 100% { transform: scale(1); } }
+/* The photo just taken, flying from the viewfinder into the gallery disc (js/main.js
+   positions it over the viewfinder and animates it). The hf-N class gives it the photo. */
+.appcam-fly { position: absolute; z-index: 2; pointer-events: none; transform-origin: 50% 50%; will-change: transform, clip-path; }
 /* The giant shutter: an 8pt white ring, a 6pt gap showing the gold edge, the yellow face with one
    soft highlight, all riding 8pt above its gold edge disc. Pressing sinks the whole edge. */
 .appcam-shutter {
@@ -817,7 +827,7 @@ section { padding-block: var(--section-gap); }
       #FFD43B calc(84 * var(--pt) - 0.5px), #C2A12D calc(84 * var(--pt)),
       #C2A12D calc(90 * var(--pt) - 0.5px), #fff calc(90 * var(--pt)));
   box-shadow: 0 calc(8 * var(--pt)) 0 #C2A12D, 0 calc(18 * var(--pt)) calc(9 * var(--pt)) calc(-2 * var(--pt)) rgba(0, 0, 0, 0.24);
-  transition: transform 0.1s var(--ease-toy), box-shadow 0.1s var(--ease-toy);
+  transition: transform var(--dur-press) var(--ease-toy), box-shadow var(--dur-press) var(--ease-toy);
 }
 /* Gentle "tap me" pulse — a ring blooms outward every few seconds */
 .appcam-shutter::after {
@@ -834,7 +844,9 @@ section { padding-block: var(--section-gap); }
   38%  { transform: scale(1.2); opacity: 0; }
   100% { transform: scale(1.2); opacity: 0; }
 }
-.appcam-shutter:hover { transform: translateY(-1px); }
+@media (hover: hover) and (pointer: fine) {
+  .appcam-shutter:hover { transform: translateY(-1px); }
+}
 .appcam-shutter:active {
   transform: translateY(calc(8 * var(--pt)));
   box-shadow: 0 0 0 #C2A12D, 0 calc(10 * var(--pt)) calc(9 * var(--pt)) calc(-2 * var(--pt)) rgba(0, 0, 0, 0.24);
@@ -1081,13 +1093,15 @@ section { padding-block: var(--section-gap); }
   font-size: clamp(36px, 5.6vw, 68px); line-height: 1;
   background: var(--cream);
   box-shadow: 0 7px 0 0 #C99A1E;
-  transition: transform 0.14s var(--ease-toy), box-shadow 0.14s var(--ease-toy), background-color 0.15s ease;
+  transition: transform var(--dur-press) var(--ease-toy), box-shadow var(--dur-press) var(--ease-toy), background-color 0.15s ease;
 }
 .cast-emoji { display: block; }
 .cast-name { font-weight: 800; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.1; transition: color 0.15s ease; }
-.cast-voice:hover .cast-face { transform: translateY(-5px) rotate(-4deg); box-shadow: 0 12px 0 0 #C99A1E; }
-.cast-voice:nth-child(even):hover .cast-face { transform: translateY(-5px) rotate(4deg); }
-.cast-voice:active .cast-face { transform: translateY(5px); box-shadow: 0 2px 0 0 #C99A1E; }
+/* The lift and tilt are for mice only: a phone keeps :hover after a tap. */
+@media (hover: hover) and (pointer: fine) {
+  .cast-voice:hover .cast-face { transform: translateY(-5px) rotate(-4deg); box-shadow: 0 12px 0 0 #C99A1E; }
+  .cast-voice:nth-child(even):hover .cast-face { transform: translateY(-5px) rotate(4deg); }
+}
 .cast-voice:focus-visible { outline: none; }
 .cast-voice:focus-visible .cast-face { outline: 3px solid var(--yellow); outline-offset: 5px; }
 /* Speaking: the disc turns shutter yellow and the face rocks while the clip plays. */
@@ -1095,6 +1109,11 @@ section { padding-block: var(--section-gap); }
 .cast-voice.is-playing .cast-name { color: var(--yellow); }
 .cast-voice.is-playing .cast-emoji { animation: cast-talk 0.62s ease-in-out infinite; }
 .cast-voice.is-unavailable .cast-face { background: var(--inactive); box-shadow: none; }
+/* Pressing sinks the face into its edge, the bottom of the edge staying put. It comes after
+   the hover and speaking rules, and names the even faces too, so it wins over both. */
+.cast-voice:active .cast-face,
+.cast-voice:nth-child(even):active .cast-face { transform: translateY(5px); box-shadow: 0 2px 0 0 #C99A1E; }
+.cast-voice.is-playing:active .cast-face { box-shadow: 0 2px 0 0 var(--gold); }
 @keyframes cast-talk {
   0%, 100% { transform: rotate(-9deg) scale(1); }
   50%      { transform: rotate(9deg) scale(1.1); }
@@ -1108,6 +1127,8 @@ section { padding-block: var(--section-gap); }
   .cast-voice:nth-child(even) { translate: none; }
   .cast-face { width: 74px; font-size: 38px; box-shadow: 0 5px 0 0 #C99A1E; }
   .cast-voice.is-playing .cast-face { box-shadow: 0 5px 0 0 var(--gold); }
+  .cast-voice:active .cast-face,
+  .cast-voice:nth-child(even):active .cast-face { transform: translateY(3px); }
   .cast-name { font-size: 0.94rem; }
 }
 
@@ -1129,11 +1150,16 @@ section { padding-block: var(--section-gap); }
   background: #fff; border: none; border-radius: var(--r-card);
   box-shadow: var(--shadow-card); overflow: hidden; text-align: left; font-family: inherit;
   rotate: -1.2deg;
-  transition: transform 0.2s var(--ease-toy), rotate 0.3s var(--ease-toy), box-shadow 0.15s var(--ease-toy);
+  transition: transform var(--dur-press) var(--ease-toy), rotate 0.3s var(--ease-toy), box-shadow var(--dur-press) var(--ease-toy);
 }
 .story-card:nth-child(2) { rotate: 1deg; margin-top: 44px; }
-.story-card:hover { transform: translateY(-4px); }
-.story-card:hover, .story-card.is-playing { rotate: 0deg; }
+@media (hover: hover) and (pointer: fine) {
+  .story-card:hover { transform: translateY(-4px); rotate: 0deg; }
+}
+/* A story that is playing lies flat, on phones too (where the prints are re-tilted below). */
+.reels .story-card.is-playing { rotate: 0deg; }
+/* The card's rotate and translate (its tilt and arrival) are separate properties, so pressing doesn't disturb them. */
+.story-card:active { transform: scale(0.98); }
 .story-photo { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; background: var(--tint-yellow); }
 .story-photo img {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -1167,10 +1193,12 @@ section { padding-block: var(--section-gap); }
   width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center;
   background: var(--purple); color: #fff; font-size: 1.55rem;
   box-shadow: 0 6px 0 var(--btn-primary-edge);
-  transition: transform 0.12s var(--ease-toy), background 0.15s ease, opacity 0.35s ease;
+  transition: transform var(--dur-press) var(--ease-toy), background 0.15s ease, opacity 0.35s ease;
 }
 .story-play::after { content: "▶"; margin-left: 2px; }
-.story-card:hover .story-play { transform: translate(-50%, -50%) scale(1.08); }
+@media (hover: hover) and (pointer: fine) {
+  .story-card:hover .story-play { transform: translate(-50%, -50%) scale(1.08); }
+}
 .story-card.is-playing .story-play { opacity: 0.7; background: var(--mint); }
 .story-card.is-playing .story-play::after { content: "⏸"; margin-left: 0; }
 .story-card.is-unavailable .story-play { background: var(--inactive); color: var(--ink-soft); }
@@ -1217,7 +1245,7 @@ section { padding-block: var(--section-gap); }
 .js .reveal .story-card {
   opacity: 0; translate: 0 44px;
   transition: opacity 0.45s var(--ease-out) 0.18s, translate 0.7s var(--ease-toy) 0.18s,
-              transform 0.2s var(--ease-toy), rotate 0.3s var(--ease-toy), box-shadow 0.15s var(--ease-toy);
+              transform var(--dur-press) var(--ease-toy), rotate 0.3s var(--ease-toy), box-shadow var(--dur-press) var(--ease-toy);
 }
 .js .reveal .story-card:nth-child(2) { transition-delay: 0.3s, 0.3s, 0s, 0s, 0s; }
 .js .reveal.is-in .story-card { opacity: 1; translate: none; }
@@ -1343,13 +1371,17 @@ section { padding-block: var(--section-gap); }
 .shelf-says q { font-size: clamp(1.05rem, 1.4vw, 1.22rem); font-weight: 700; line-height: 1.35; quotes: "\201C" "\201D"; transition: opacity 0.18s var(--ease-out); }
 /* main.js fades the old line out, swaps the words, then lets this fade back in. */
 .shelf-says q.is-swapping { opacity: 0; transition-duration: var(--dur-fast); }
+/* main.js stacks a hidden copy of every line under the visible one, so the
+   box keeps the height of the longest line whichever mission is showing. */
+.shelf-says q { grid-area: 2 / 1; }
+.shelf-says-ghost { visibility: hidden; }
 /* The arrows and the hint promise sound and movement, which need the script. */
 .shelf-nav { display: none; gap: 10px; align-items: center; font-weight: 700; font-size: 0.95rem; }
 .js .shelf-nav { display: flex; }
 .shelf-nav button {
   width: 48px; height: 48px; border: 0; border-radius: 50%; cursor: pointer;
   background: var(--sky); color: #fff; font: inherit; font-size: 1.4rem; font-weight: 800; line-height: 1;
-  transition: transform 0.11s var(--ease-toy);
+  transition: transform var(--dur-press) var(--ease-toy);
 }
 .shelf-nav button:active { transform: translateY(2px); }
 .shelf-nav button:focus-visible { border-radius: 50%; }
@@ -1369,9 +1401,11 @@ section { padding-block: var(--section-gap); }
 /* --i is the focused card; the script only ever changes that number. */
 .ex-track {
   display: flex; gap: 10px;
-  transform: translateX(calc(var(--view) / 2 - (var(--i, 3) * 186px + 88px)));
+  transform: translateX(calc(var(--view) / 2 - (var(--i, 3) * 186px + 88px) + var(--drag, 0px)));
   transition: transform 0.35s var(--ease-out);
 }
+/* While a finger drags the carousel it follows 1:1; the settle animates once it lets go. */
+.ex-track.is-dragging { transition: none; }
 .ex-card {
   flex: none; width: 176px; border: 0; border-radius: 20px; padding: 26px 12px; cursor: pointer;
   background: #fff; color: #293B59; font: inherit; display: grid; justify-items: center; gap: 18px;
@@ -1382,6 +1416,8 @@ section { padding-block: var(--section-gap); }
 /* The chosen mission sits forward; its neighbours step back a little. */
 .js .ex-card { transform: scale(0.92); opacity: 0.7; transition: transform 0.35s var(--ease-out), opacity 0.35s var(--ease-out); }
 .js .ex-card.is-focus { transform: none; opacity: 1; }
+/* The press comes in fast; the release uses the card's normal 0.35s ease-out (the two values are transform, then opacity). */
+.js .ex-card.is-focus:active { transform: scale(0.97); transition-duration: var(--dur-press), 0.35s; }
 .ex-coll {
   margin: 0 14px; padding: 9px 12px 11px; border-radius: 13px; background: rgba(255, 255, 255, 0.14);
   display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px 9px; text-align: left; font-size: 13px; font-weight: 600;
@@ -1393,10 +1429,11 @@ section { padding-block: var(--section-gap); }
 .ex-start {
   flex: none; margin: 12px 14px 0; height: 42px; border: 0; border-radius: 999px; cursor: pointer;
   background: #fff; color: #293B59; font: inherit; font-size: 15px; font-weight: 700;
-  display: flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.15s ease;
+  display: flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.15s ease, transform var(--dur-press) var(--ease-toy);
 }
 .ex-start::before { content: ""; border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent currentColor; }
 .ex-start:focus-visible { outline-color: #FFD43B; border-radius: 999px; }
+.ex-start:active { transform: scale(0.97); }
 /* While Cheddar is speaking, the button the kid would press lights up. */
 .app-explorer:has(.ex-card.is-playing) .ex-start { background: #FFD43B; }
 
@@ -1428,8 +1465,24 @@ section { padding-block: var(--section-gap); }
   .shelf-phone { justify-self: center; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ex-track, .ex-start, .shelf-nav button, .js .ex-card, .shelf-says q { transition: none; }
+  .ex-track, .ex-start, .shelf-nav button { transition: none; }
 }
+/* The bottom of the games band is a long way under its top, so the nine games arrive when
+   they themselves scroll in (main.js adds .is-in), not with the band. They pop in one at a
+   time, like the cast. */
+.js .shelf-tiles[data-reveal] > .shelf-tile {
+  transition: opacity 0.3s var(--ease-out), translate 0.55s var(--ease-toy), scale 0.55s var(--ease-toy);
+  transition-delay: var(--sd, 0ms);
+}
+.js .shelf-tiles[data-reveal]:not(.is-in) > .shelf-tile { opacity: 0; translate: 0 16px; scale: 0.92; }
+.shelf-tile:nth-child(2) { --sd: 50ms; }
+.shelf-tile:nth-child(3) { --sd: 90ms; }
+.shelf-tile:nth-child(4) { --sd: 150ms; }
+.shelf-tile:nth-child(5) { --sd: 190ms; }
+.shelf-tile:nth-child(6) { --sd: 240ms; }
+.shelf-tile:nth-child(7) { --sd: 290ms; }
+.shelf-tile:nth-child(8) { --sd: 330ms; }
+.shelf-tile:nth-child(9) { --sd: 380ms; }
 
 /* ============================================================
    Dark footer — anchors the page under the yellow download panel
@@ -1477,7 +1530,9 @@ section { padding-block: var(--section-gap); }
   border-radius: 50%;
   place-items: center;
   box-shadow: 0 12px 28px -16px rgba(47, 42, 38, 0.45);
+  transition: transform var(--dur-press) var(--ease-toy);
 }
+.nav-toggle:active { transform: scale(0.95); }
 .nav-toggle .bars, .nav-toggle .bars::before, .nav-toggle .bars::after {
   display: block; width: 20px; height: 2.6px; border-radius: 2px;
   background: var(--ink); transition: transform 0.2s ease, opacity 0.2s ease;
@@ -1509,7 +1564,8 @@ section { padding-block: var(--section-gap); }
     display: flex;
     visibility: hidden;
     opacity: 0;
-    transform: translateY(-8px);
+    /* Closed, it sits a little smaller and higher, so opening grows it out of the menu button's corner (transform-origin: top right). */
+    transform: translateY(-6px) scale(0.96);
     transform-origin: top right;
     transition: opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out), visibility 0s 0.18s;
   }
@@ -1563,9 +1619,11 @@ section { padding-block: var(--section-gap); }
   transition: transform 0.45s var(--ease-out), box-shadow 0.3s var(--ease-toy);
   will-change: transform;
 }
-.fpanel-media .phone:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 40px 74px -26px rgba(47, 42, 38, 0.55), inset 0 0 0 2px rgba(255, 255, 255, 0.06);
+@media (hover: hover) and (pointer: fine) {
+  .fpanel-media .phone:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 40px 74px -26px rgba(47, 42, 38, 0.55), inset 0 0 0 2px rgba(255, 255, 255, 0.06);
+  }
 }
 @media (max-width: 820px) {
   .download-grid { grid-template-columns: 1fr; text-align: center; }
@@ -1598,6 +1656,15 @@ section { padding-block: var(--section-gap); }
   .appcam-shutter::after { animation: none; opacity: 0; }
   .cheese-holes span { animation: none; }
   .photo-band.has-photo::before { animation: none; }
+  /* Fades move nothing, so they stay: they help the eye follow a change. Only movement is off. */
+  .shelf-says q { transition: opacity 0.18s var(--ease-out) !important; }
+  .shelf-says q.is-swapping { transition-duration: var(--dur-fast) !important; }
+  .js .ex-card { transition: opacity 0.35s var(--ease-out) !important; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 900px) {
+  /* The menu still fades in and out, but no longer grows or drops. */
+  .nav-links { transform: none; transition: opacity 0.18s var(--ease-out), visibility 0s linear 0.18s !important; }
+  .site-header.nav-open .nav-links { transform: none; transition-delay: 0s !important; }
 }
 
 /* ============================================================
