@@ -963,8 +963,7 @@ section { padding-block: var(--section-gap); }
    moves (not .phone itself), so the hover tilt on .phone is left alone. */
 .js .reveal .fpanel-media,
 .js .reveal .download-visual,
-.js .reveal .shelf-phone,
-.js .reveal .shelf-shot {
+.js .reveal .shelf-phone {
   opacity: 0;
   transform: translateY(24px) rotate(var(--set-tilt, -2deg));
   transform-origin: 50% 100%;
@@ -974,8 +973,7 @@ section { padding-block: var(--section-gap); }
 .fpanel.reverse .fpanel-media, .shelf-phone { --set-tilt: 2deg; }
 .js .reveal.is-in .fpanel-media,
 .js .reveal.is-in .download-visual,
-.js .reveal.is-in .shelf-phone,
-.js .reveal.is-in .shelf-shot { opacity: 1; transform: none; }
+.js .reveal.is-in .shelf-phone { opacity: 1; transform: none; }
 
 /* ============================================================
    Feature panels — one clear panel per feature (image + copy)
@@ -990,6 +988,22 @@ section { padding-block: var(--section-gap); }
 }
 .fpanel-media { display: flex; justify-content: center; }
 .fpanel-media .phone { width: clamp(200px, 30vw, 262px); }
+/* The camera with the Activities shelf behind it, peeking out on the side of the camera's grid
+   button that opens it. --peek is how much of the shelf (in camera widths) shows past the camera;
+   the pair shifts right by half of that so it sits centred. The shelf is 0.86 of the camera. */
+.cam-pair { --cam-w: clamp(200px, 30vw, 262px); --peek: 0.42; --tilt: -6deg; position: relative; isolation: isolate; }
+.cam-pair > .phone:last-child { width: var(--cam-w); z-index: 1; translate: calc(var(--cam-w) * var(--peek) / 2) 0; }
+.cam-pair .cam-shelf {
+  position: absolute; top: 7%; z-index: 0;
+  right: calc(50% - var(--cam-w) * (0.36 - var(--peek) / 2));
+  width: calc(var(--cam-w) * 0.86);
+  rotate: var(--tilt); transform-origin: 100% 100%;
+  pointer-events: none;
+}
+/* Mid widths: the picture column is narrow, so a smaller pair, less shelf showing, less tilt. */
+@media (min-width: 821px) and (max-width: 1240px) {
+  .cam-pair { --cam-w: clamp(200px, 24vw, 262px); --peek: 0.3; --tilt: -4deg; }
+}
 .fpanel.reverse .fpanel-media { order: 2; }
 .fpanel-copy { max-width: 480px; }
 /* Side by side, the phone column is only as wide as the phone, so the words
@@ -1386,13 +1400,7 @@ section { padding-block: var(--section-gap); }
 /* While Cheddar is speaking, the button the kid would press lights up. */
 .app-explorer:has(.ex-card.is-playing) .ex-start { background: #FFD43B; }
 
-/* The real Activities shelf (the App Store shot) stands beside the nine games it lists. */
-.shelf-rest {
-  margin-top: clamp(36px, 5vw, 56px);
-  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start;
-}
-.shelf-shot { width: 280px; position: sticky; top: 96px; }
-.shelf-more { margin: 0 0 16px; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.shelf-more { margin: clamp(36px, 5vw, 56px) 0 16px; font-size: clamp(1.6rem, 3vw, 2.2rem); }
 .shelf-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .shelf-tile {
   --tile: #293B59; --on: #fff;
@@ -1414,14 +1422,6 @@ section { padding-block: var(--section-gap); }
   .shelf-mark { grid-row: span 2; margin: 0; }
   .shelf-tile b { align-self: end; }
   .shelf-sub { align-self: start; margin-top: 2px; }
-}
-/* Beside the phone there is room for three tiles a row only on wide screens. */
-@media (min-width: 821px) and (max-width: 1100px) {
-  .shelf-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 820px) {
-  .shelf-rest { grid-template-columns: 1fr; }
-  .shelf-shot { justify-self: center; width: min(280px, 76vw); position: static; }
 }
 @media (max-width: 820px) {
   .shelf-feature { grid-template-columns: 1fr; }
@@ -1590,7 +1590,7 @@ section { padding-block: var(--section-gap); }
   .js .reveal .section-head > *,
   .js .reveal .fpanel-media,
   .js .reveal .download-visual,
-  .js .reveal .shelf-phone, .js .reveal .shelf-shot { opacity: 1; transform: none; }
+  .js .reveal .shelf-phone { opacity: 1; transform: none; }
   .js .reveal .talk-head > *, .js .reveal .stories-head > *, .js .reveal .talk-says,
   .js .reveal .cast-voice, .js .reveal .story-card { opacity: 1; translate: none; scale: 1; }
   .talk-says.is-speaking .w { opacity: 1; }
